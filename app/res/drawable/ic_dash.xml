@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark tile with a speedometer arc and needle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#0D1117"
+        android:pathData="M16,8 L80,8 Q88,8 88,16 L88,80 Q88,88 80,88 L16,88 Q8,88 8,80 L8,16 Q8,8 16,8 Z" />
+    <path android:strokeColor="#4FC3F7" android:strokeWidth="8" android:fillColor="#00000000"
+        android:pathData="M22,64 A28,28 0 1,1 74,64" />
+    <path android:fillColor="#FF9F43"
+        android:pathData="M45,58 L66,32 L51,62 Z" />
+    <path android:fillColor="#F2F2F2"
+        android:pathData="M42,60 A6,6 0 1,0 54,60 A6,6 0 1,0 42,60 Z" />
+</vector>

@@ -1,0 +1,37 @@
+[Unit]
+Description=TreadDash: split keeper (puts TreadDash left / iFit right back if a workout drops to the home screen)
+After=network-online.target treaddash-adb.service
+Wants=network-online.target treaddash-adb.service
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/treaddash/treadmill.py watch
+Restart=always
+RestartSec=10
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+User=treaddash
+Group=treaddash
+Environment=HOME=/var/lib/treaddash
+Environment=TREADDASH_CONFIG=/etc/treaddash/config.json
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0027
+ReadWritePaths=/var/lib/treaddash /var/log/treaddash
+
+[Install]
+WantedBy=multi-user.target

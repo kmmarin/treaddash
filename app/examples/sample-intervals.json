@@ -1,0 +1,13 @@
+{
+  "name": "Sample intervals (fits samples/2026-01-15_logs.txt)",
+  "steps": [
+    {"kind": "warmup", "minutes": 5, "kph": 9},
+    {"kind": "run", "minutes": 10, "kph": 12},
+    {"repeat": 4, "steps": [
+      {"kind": "run", "seconds": 90, "kph": 15},
+      {"kind": "recover", "seconds": 90, "kph": 10}
+    ]},
+    {"kind": "run", "minutes": 10, "pace": "4:48"},
+    {"kind": "cooldown", "minutes": 4, "kph": 9}
+  ]
+}

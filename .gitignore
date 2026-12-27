@@ -1,0 +1,39 @@
+# build output
+app/build/
+*.apk
+*.idsig
+*.dex
+*.class
+__pycache__/
+*.pyc
+
+# signing keys and certificates
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.der
+
+# site configuration and secrets (commit only the *.example.json templates)
+config.json
+fauxmo.json
+dropbox.json
+.env
+.secrets/
+
+# personal workout data and console logs (samples/ holds the synthetic one)
+*.tcx
+*_logs.txt
+*_logs.*.txt
+!samples/*_logs.txt
+*.detail.json
+meta.json
+uploaded.txt
+*.log
+
+# maintainer-only local files (sync from private sources, scrub review)
+/sync.ps1
+/SCRUB_REPORT.md

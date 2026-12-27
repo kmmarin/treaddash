@@ -1,0 +1,9 @@
+[Unit]
+Description=TreadDash: nightly log pull + TCX conversion (also runs after "Alexa, turn off Workout")
+
+[Timer]
+OnCalendar=*-*-* 23:55
+Persistent=true
+
+[Install]
+WantedBy=timers.target

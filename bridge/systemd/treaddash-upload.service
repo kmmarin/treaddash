@@ -1,0 +1,33 @@
+[Unit]
+Description=TreadDash: pull today's console log, convert to TCX, optional Dropbox upload
+After=network-online.target treaddash-adb.service
+Wants=treaddash-adb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/treaddash/workout_upload.py
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+User=treaddash
+Group=treaddash
+Environment=HOME=/var/lib/treaddash
+Environment=TREADDASH_CONFIG=/etc/treaddash/config.json
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0027
+ReadWritePaths=/var/lib/treaddash /var/log/treaddash
